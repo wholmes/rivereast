@@ -1,0 +1,63 @@
+---
+import { nav, site } from '../data/site';
+import { services } from '../data/content';
+
+const year = new Date().getFullYear();
+const { address } = site;
+---
+
+<footer class="site-footer" data-location="footer">
+  <div class="container footer__grid">
+    <div class="footer__about">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">RE</span>
+        <span class="brand__text">
+          <span class="brand__name">River East</span>
+          <span class="brand__sub">Tax &amp; Accounting</span>
+        </span>
+      </a>
+      <p>
+        Full-service tax preparation for individuals, corporations and partnerships, with a
+        specialty in the service industry. Serving Chicago for {site.yearsServing} years.
+      </p>
+    </div>
+
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href="/blog">Articles</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Services</h2>
+      <ul>
+        {services.map((s) => <li><a href={`/our-services#${s.id}`}>{s.title}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2>Visit &amp; contact</h2>
+      <address>
+        {address.street}, {address.suite}<br />
+        {address.city}, {address.region} {address.postalCode}<br />
+        <a href={site.phone.href}>{site.phone.display}</a><br />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </address>
+      <p style="margin-top: 1rem; font-size: 0.85rem; color: rgb(247 243 234 / 0.6);">
+        Tax-season hours ({site.hours.seasonLabel}):<br />
+        Mon–Fri 9am–6pm · Sat 10am–4pm
+      </p>
+    </div>
+  </div>
+
+  <div class="footer__bar">
+    <div class="container footer__bar-inner">
+      <span>© {year} {site.name}. All rights reserved.</span>
+      <span>
+        <a href="/privacy">Privacy</a> · {address.neighborhood}, Chicago · {address.postalCode}
+      </span>
+    </div>
+  </div>
+</footer>

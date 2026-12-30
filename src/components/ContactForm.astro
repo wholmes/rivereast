@@ -1,0 +1,182 @@
+---
+import { site } from '../data/site';
+import { contactTopics } from '../data/content';
+import { pages } from '../data/pages';
+
+const FORM_ID = 'contact';
+---
+
+<form
+  class="form"
+  method="post"
+  action={site.formEndpoint ?? `mailto:${site.email}`}
+  data-contact-form
+  data-form-id={FORM_ID}
+  data-endpoint={site.formEndpoint ?? ''}
+  data-email={site.email}
+  data-phone={site.phone.display}
+  data-thank-you={pages.thank_you.path}
+  data-topics={JSON.stringify(contactTopics)}
+>
+  <div class="form__row form__row--2">
+    <div class="field">
+      <label for="name">Full name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for="phone">Phone <span class="opt">(optional)</span></label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required />
+  </div>
+
+  <div class="field">
+    <label for="topic">What can we help you with?</label>
+    <select id="topic" name="topic" required>
+      <option value="" disabled selected>Choose a topic</option>
+      {contactTopics.map((t) => <option value={t.label}>{t.label}</option>)}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="message">Message</label>
+    <textarea id="message" name="message" required></textarea>
+  </div>
+
+  <div class="honeypot" aria-hidden="true">
+    <label for="bot-field">Leave this field empty</label>
+    <input id="bot-field" name="bot-field" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <p class="form__note">
+    For your security, please do not include Social Security numbers or account details in this
+    message. We will collect those securely at your appointment.
+  </p>
+
+  <div>
+    <button class="btn" type="submit" data-submit>Send message</button>
+  </div>
+
+  <p class="form__status" role="status" aria-live="polite" data-status></p>
+</form>
+
+<script>
+  import { attributionSummary, getAttribution, noteInterest, track } from '../scripts/analytics';
+  import type { Interest } from '../data/content';
+
+  interface Topic {
+    label: string;
+    interest: Interest;
+  }
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) setup(form);
+
+  function setup(form: HTMLFormElement) {
+    const status = form.querySelector<HTMLElement>('[data-status]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
+    const formId = form.dataset.formId ?? 'contact';
+    const endpoint = form.dataset.endpoint ?? '';
+    const topics = JSON.parse(form.dataset.topics ?? '[]') as Topic[];
+
+    function show(kind: 'ok' | 'err', text: string) {
+      if (!status) return;
+      status.className = `form__status form__status--${kind}`;
+      status.textContent = text;
+    }
+
+    // Funnel: first interaction with the form.
+    form.addEventListener('focusin', () => track('contact_form_start', { form_id: formId }), { once: true });
+
+    // Funnel: browser validation blocked a submit (debounced so one attempt = one event).
+    let errorCooldown = false;
+    form.addEventListener(
+      'invalid',
+      (event) => {
+        if (errorCooldown) return;
+        errorCooldown = true;
+        window.setTimeout(() => (errorCooldown = false), 800);
+        const field = (event.target as HTMLInputElement).name;
+        track('contact_form_error', { form_id: formId, error_type: 'validation', field });
+      },
+      true,
+    );
+
+    form.addEventListener('submit', async (event) => {
+      const data = new FormData(form);
+
+      // Attach first/last-touch attribution so each lead can be tied to the campaign that
+      // produced it. Read at submit time (after analytics has initialised); empty when the
+      // visitor's browser signals "do not track".
+      for (const [name, value] of Object.entries(getAttribution())) data.set(name, value);
+
+      // Spam trap: bots fill the hidden field. Pretend success, track nothing.
+      if (data.get('bot-field')) {
+        event.preventDefault();
+        show('ok', 'Thank you. We will be in touch soon.');
+        return;
+      }
+
+      const topicLabel = String(data.get('topic') ?? '');
+      const interest = topics.find((t) => t.label === topicLabel)?.interest ?? 'general';
+
+      if (endpoint) {
+        event.preventDefault();
+        if (submit) submit.disabled = true;
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            body: data,
+            headers: { Accept: 'application/json' },
+          });
+          if (!response.ok) throw new Error(String(response.status));
+
+          const attribution = getAttribution();
+          noteInterest(interest);
+          track('generate_lead', {
+            form_id: formId,
+            lead_topic: topicLabel,
+            lead_interest: interest,
+            has_phone: Boolean(data.get('phone')),
+            lead_source: attribution.ft_source ?? '(direct)',
+            lead_medium: attribution.ft_medium ?? '(none)',
+            lead_campaign: attribution.ft_campaign ?? '',
+          });
+          // The thank-you page is the conversion URL (for Google Ads / GA4 funnels).
+          window.location.assign(form.dataset.thankYou ?? '/thank-you');
+        } catch {
+          track('contact_form_error', { form_id: formId, error_type: 'network' });
+          show(
+            'err',
+            `Sorry, that did not go through. Please call ${form.dataset.phone} or email ${form.dataset.email}.`,
+          );
+          if (submit) submit.disabled = false;
+        }
+        return;
+      }
+
+      // No form service configured: open the visitor's email app with the message filled in.
+      // This is NOT a lead (we cannot know it was sent), so it is tracked separately.
+      event.preventDefault();
+      noteInterest(interest);
+      track('contact_email_app_open', { form_id: formId, lead_topic: topicLabel });
+      const source = attributionSummary();
+      const body = [
+        `Name: ${data.get('name')}`,
+        `Phone: ${data.get('phone') || '—'}`,
+        `Email: ${data.get('email')}`,
+        `Topic: ${topicLabel}`,
+        '',
+        String(data.get('message') ?? ''),
+        ...(source ? ['', `Source: ${source}`] : []),
+      ].join('\n');
+      const subject = `Website inquiry: ${topicLabel}`;
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      show('ok', 'Your email app should open with your message ready to send.');
+    });
+  }
+</script>

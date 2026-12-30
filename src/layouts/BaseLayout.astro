@@ -1,0 +1,186 @@
+---
+import { getImage } from 'astro:assets';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { isIndexable, markdownPath, pages, type PageKind } from '../data/pages';
+import { buildSchema, pageUrl, type FaqItem, type SchemaArticle } from '../lib/schema';
+import heroServer from '../assets/hero-server.jpg';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import playfairLatin from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
+import playfairLatinItalic from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2?url';
+
+interface Props {
+  kind: PageKind;
+  title?: string;
+  description?: string;
+  /** FAQs shown on the page; also emitted as FAQPage structured data. */
+  faqs?: readonly FaqItem[];
+  /** Override the registry path for dynamic pages such as articles. */
+  path?: string;
+  /** Breadcrumb label when it differs from the registry name. */
+  pageName?: string;
+  article?: SchemaArticle;
+}
+
+const {
+  kind,
+  title = pages[kind].title,
+  description = pages[kind].description,
+  faqs,
+  path,
+  pageName,
+  article,
+} = Astro.props;
+
+const canonical = pageUrl(kind, path);
+const isHome = kind === 'home';
+const fullTitle = isHome ? title : `${title} | ${site.shortName}`;
+const indexable = isIndexable(kind);
+const htmlPath = path ?? pages[kind].path;
+const markdownHref = new URL(markdownPath(htmlPath), site.url).href;
+const llmsHref = `${site.url}/llms.txt`;
+const rssHref = `${site.url}/blog-feed.xml`;
+const ogType = kind === 'article' ? 'article' : 'website';
+
+const OG_WIDTH = 1200;
+const OG_HEIGHT = 630;
+const OG_ALT = 'A smiling server carrying a tray at a Chicago café';
+const ogImage = await getImage({ src: heroServer, width: OG_WIDTH, height: OG_HEIGHT, format: 'jpg' });
+const ogImageUrl = new URL(ogImage.src, site.url).href;
+
+const schema = buildSchema({
+  kind,
+  title: fullTitle,
+  description,
+  image: { url: ogImageUrl, width: OG_WIDTH, height: OG_HEIGHT, alt: OG_ALT },
+  faqs,
+  path,
+  pageName,
+  article,
+});
+
+const analyticsConfig = {
+  measurementId: site.ga4MeasurementId || null,
+  pageKind: kind,
+  contentGroup: pages[kind].contentGroup,
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="describedby" href={llmsHref} />
+    {
+      indexable && (
+        <link rel="alternate" type="text/markdown" href={markdownHref} title="Markdown version" />
+      )
+    }
+    <link rel="alternate" type="application/rss+xml" title={`${site.shortName} articles`} href={rssHref} />
+    <link rel="sitemap" type="application/xml" href={`${site.url}/sitemap-index.xml`} />
+    <meta
+      name="robots"
+      content={indexable ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, nofollow'}
+    />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#12261d" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="geo.region" content="US-IL" />
+    <meta name="geo.placename" content={`${site.address.neighborhood}, ${site.address.city}`} />
+    <meta name="geo.position" content={`${site.geo.latitude};${site.geo.longitude}`} />
+    <meta name="ICBM" content={`${site.geo.latitude}, ${site.geo.longitude}`} />
+
+    {
+      [interLatin, playfairLatin, playfairLatinItalic].map((href) => (
+        <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+      ))
+    }
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content={String(OG_WIDTH)} />
+    <meta property="og:image:height" content={String(OG_HEIGHT)} />
+    <meta property="og:image:alt" content={OG_ALT} />
+    {
+      article && (
+        <>
+          <meta property="article:published_time" content={article.datePublished} />
+          <meta property="article:modified_time" content={article.dateModified} />
+          <meta property="article:author" content={site.founder} />
+        </>
+      )
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={OG_ALT} />
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <script id="analytics-config" type="application/json" set:html={JSON.stringify(analyticsConfig)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header currentPath={Astro.url.pathname} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <div class="call-bar" data-location="call_bar">
+      <a class="btn btn--light btn--sm" href={site.phone.href}>
+        <Icon name="phone" /> Call
+      </a>
+      <a class="btn btn--ghost btn--sm" href="/contact-us">Message us</a>
+    </div>
+
+    <script>
+      import { initAnalytics } from '../scripts/analytics';
+
+      const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if ('IntersectionObserver' in window && items.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        items.forEach((el) => observer.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Analytics must never be able to break the page, so it runs last and isolated.
+      try {
+        initAnalytics();
+      } catch (error) {
+        console.error('Analytics failed to start', error);
+      }
+    </script>
+  </body>
+</html>

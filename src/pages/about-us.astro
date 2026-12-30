@@ -1,0 +1,129 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { testimonial } from '../data/content';
+import heroServer from '../assets/hero-server.jpg';
+
+const why = [
+  {
+    icon: 'chart',
+    title: 'Expertise to stay ahead of changes',
+    body: 'Tax laws and regulations are constantly changing. We stay up to date on all the latest rules so you are always in compliance and never caught off guard.',
+  },
+  {
+    icon: 'book',
+    title: 'Knowledge that serves your needs',
+    body: 'Our advisors have a deep understanding of the tax codes that affect the service industry. We use it to deliver preparation and planning tailored to your situation.',
+  },
+  {
+    icon: 'users',
+    title: 'A personal approach',
+    body: 'We provide a personalized approach to every client and strive to exceed your expectations, so you can focus on running your business and living your life.',
+  },
+] as const;
+---
+
+<BaseLayout
+  kind="about"
+  title="About Our Chicago Tax Preparers"
+  description="River East is a full-service Chicago tax preparer with 28+ years of experience, specializing in taxes for the service industry. Learn how we work."
+>
+  <PageHero
+    crumb="About"
+    eyebrow="About River East"
+    title="A full-service professional tax preparer, with a specialty you can count on."
+    lede="We know the tax codes and have an excellent track record. Our team of experienced tax advisors is here to help you navigate the complexities of tax preparation and planning."
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div data-reveal>
+        <p class="eyebrow">Our story</p>
+        <h2>Let us handle your taxes so you can focus on your work.</h2>
+        <p>
+          River East is a full-service, professional tax preparer that specializes in taxes for
+          the service industry. We provide a personalized approach to each of our clients and
+          strive to exceed your expectations.
+        </p>
+        <p>
+          Our team of experienced tax advisors has years of experience working with clients in the
+          service industry. We understand the unique challenges you face and help you navigate the
+          complexities of tax preparation and planning.
+        </p>
+        <a class="btn" href="/our-services">Explore our services</a>
+      </div>
+      <div class="split__media" data-reveal style="--reveal-delay:120ms">
+        <Image
+          src={heroServer}
+          alt="A smiling server carrying a tray of food at a sunny café"
+          widths={[480, 720, 960]}
+          sizes="(min-width: 900px) 45vw, 90vw"
+          quality={76}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <div class="stats" data-reveal>
+        <div>
+          <span class="stat__value">{site.yearsServing}</span>
+          <span class="stat__label">years serving Chicago</span>
+        </div>
+        <div>
+          <span class="stat__value">5</span>
+          <span class="stat__label">core services, from preparation to IRS representation</span>
+        </div>
+        <div>
+          <span class="stat__value">IL + US</span>
+          <span class="stat__label">state and federal returns</span>
+        </div>
+        <div>
+          <span class="stat__value">60616</span>
+          <span class="stat__label">{site.address.neighborhood} office</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="eyebrow">Why us</p>
+        <h2>The River East difference.</h2>
+      </div>
+      <div class="grid grid--3">
+        {
+          why.map((item, i) => (
+            <div class="card" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+              <span class="card__icon">
+                <Icon name={item.icon} />
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="testimonial" data-reveal>
+        <Icon name="quote" class="testimonial__mark" />
+        <blockquote>
+          <p>{testimonial.quote}</p>
+          <footer>{testimonial.author}</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

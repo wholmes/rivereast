@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const updated = 'November 2026';
+---
+
+<BaseLayout
+  kind="privacy"
+  title="Privacy Policy"
+  description="How River East Tax & Accounting handles information collected through this website: the contact form, privacy-conscious analytics, and your choices."
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <div>
+        <p class="eyebrow">Legal</p>
+        <h1>Privacy policy</h1>
+        <p class="lede">What we collect through this website, why, and the choices you have. Last updated {updated}.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Who we are</h2>
+      <p>
+        {site.name} is a tax preparation and accounting firm at {site.address.street}, {site.address.suite},
+        {site.address.city}, {site.address.region} {site.address.postalCode}. Questions about this policy:
+        <a href={`mailto:${site.email}`}>{site.email}</a> or <a href={site.phone.href}>{site.phone.display}</a>.
+      </p>
+
+      <h2>Information you send us</h2>
+      <p>
+        If you use our contact form we receive the name, email address, phone number (optional), topic and
+        message you enter. We use it only to respond to you. <strong>Please do not send Social Security numbers,
+        account numbers or tax documents through this website.</strong> That information is collected in person or
+        through secure channels we will tell you about when you book. Information you provide for tax
+        preparation is handled under your engagement with us, not through this site.
+      </p>
+
+      <h2>Analytics</h2>
+      <p>
+        We use Google Analytics 4 to understand how people find and use this site, for example which pages are
+        visited and whether visitors call, email or request directions. We have turned off Google signals and
+        advertising features, and this site sets no advertising cookies. Analytics records the topic of a contact
+        request (such as “Personal tax return”) but never the name, email, phone number or message you type. Google
+        Analytics uses cookies (for example <code>_ga</code>) to tell visits apart.
+      </p>
+
+      <h2>Tip tracker</h2>
+      <p>
+        The tip tracker on this site stores the shifts, tips, jobs, and notes you enter in your browser
+        (<code>localStorage</code>). Those records stay on your device. We do not receive them, and they are not
+        included in analytics. If you export a CSV or backup file, that file stays with you unless you choose to
+        share it. Clearing site data in your browser deletes the log.
+      </p>
+
+      <h2>How you arrived</h2>
+      <p>
+        To learn which marketing actually brings in clients, this site remembers in your browser where you came
+        from (for example a search engine or a campaign link) and includes that in a message if you contact us.
+        This is stored locally on your device and is not shared with advertisers.
+      </p>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li>
+          <strong>Browser privacy signals.</strong> If your browser sends a Global Privacy Control or Do Not Track
+          signal, this site does not load analytics and does not store the “how you arrived” information.
+        </li>
+        <li>
+          <strong>Google’s opt-out.</strong> You can install the
+          <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out browser add-on</a>.
+        </li>
+        <li><strong>Cookies and storage.</strong> You can clear or block cookies and site data in your browser settings.</li>
+        <li>
+          <strong>Your information.</strong> To ask what we hold from a contact request, or to have it deleted,
+          email <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </li>
+      </ul>
+
+      <h2>Who receives information</h2>
+      <p>
+        Analytics data is processed by Google. Contact-form messages are delivered to us by email or through a form
+        service we use for that purpose. We do not sell personal information.
+      </p>
+
+      <h2>Changes</h2>
+      <p>If this policy changes we will update the date above.</p>
+    </div>
+  </section>
+</BaseLayout>

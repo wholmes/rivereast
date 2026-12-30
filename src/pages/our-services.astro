@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { faqs, services } from '../data/content';
+---
+
+<BaseLayout
+  kind="services"
+  title="Tax Preparation & IRS Help in Chicago"
+  description="Tax preparation, tax planning, IRS representation and audit support, and bookkeeping for individuals and businesses in Chicago’s Near South Side."
+  faqs={faqs}
+>
+  <PageHero
+    crumb="Services"
+    eyebrow="Our tax advisory services"
+    title="Tax services for individuals, businesses and the service industry."
+    lede="As tax advisors specializing in the service industry, we pride ourselves on staying up to date with the latest tax codes and regulations, so our clients take advantage of every deduction and credit available."
+  />
+
+  <section class="section">
+    <div class="container">
+      {
+        services.map((s, i) => (
+          <article class="service-row" id={s.id} data-reveal>
+            <span class="service-row__num" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <h2>{s.title}</h2>
+              <p>{s.detail}</p>
+            </div>
+            <ul class="check-list">
+              {s.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="eyebrow">Good to know</p>
+        <h2>Questions we hear a lot</h2>
+      </div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <CtaBand
+    title="Let’s talk about your taxes."
+    body="Our goal is to minimize your tax liability and maximize your return. Call us or send a message to get started."
+  />
+</BaseLayout>

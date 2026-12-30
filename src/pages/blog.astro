@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { articles, articlePath, formatArticleDate } from '../data/articles';
+---
+
+<BaseLayout
+  kind="blog"
+  title="Tax Articles and Office Notes"
+  description="Tax notes and office updates from River East Tax & Accounting in Chicago, including service industry notices and archived filing-season guidance."
+>
+  <PageHero
+    crumb="Articles"
+    eyebrow="From the office"
+    title="Tax notes and updates"
+    lede="Short articles from River East Tax & Accounting. Call the office if a note raises a question about your return."
+  />
+
+  <section class="section" data-location="articles_list">
+    <div class="container">
+      <ul class="article-list">
+        {
+          articles.map((article, i) => (
+            <li data-reveal style={`--reveal-delay:${i * 80}ms`}>
+              <article class="article-card">
+                <p class="article-card__meta">
+                  <time datetime={article.published}>{formatArticleDate(article.published)}</time>
+                </p>
+                <h2>
+                  <a href={articlePath(article.slug)}>{article.title}</a>
+                </h2>
+                <p>{article.excerpt}</p>
+                <a class="text-link" href={articlePath(article.slug)}>
+                  Read article <span aria-hidden="true">→</span>
+                </a>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

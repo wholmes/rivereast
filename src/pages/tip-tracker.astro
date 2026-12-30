@@ -1,0 +1,332 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/tip-tracker.css';
+
+const faqs = [
+  {
+    q: 'Where is my tip log stored?',
+    a: 'Only in this browser, on this device. River East does not receive the shifts, tips, or notes you enter. Download a backup if you switch phones or clear browser data.',
+  },
+  {
+    q: 'Why keep a daily tip log?',
+    a: 'A daily record of cash tips, card tips, hours, and tip-outs makes tax time easier. Bring the log, or a CSV export, to your appointment so your return matches how you were actually paid.',
+  },
+  {
+    q: 'Can I track more than one job?',
+    a: 'Yes. Add each restaurant or bar in Customize, then pick the job when you log a shift. Totals can still be viewed by week, month, or tax year.',
+  },
+];
+---
+
+<BaseLayout
+  kind="tip_tracker"
+  title="Free Tip Tracker for Servers and Bartenders"
+  description="A free online tip tracker for servers, bartenders, and hospitality workers. Log daily cash and card tips, hours, and tip-outs. Customize the columns and keep records on your device."
+  faqs={faqs}
+>
+  <div class="tracker-page" data-tip-tracker>
+    <PageHero
+      crumb="Tip Tracker"
+      parentCrumb={{ label: 'Service Industry', href: '/service-industry' }}
+      eyebrow="Free tool"
+      title="A daily tip log you can keep in your pocket."
+      lede="Track cash tips, card tips, hours, and tip-outs the way a paper tip book does — then customize the columns, jobs, and week so the log matches how you actually work."
+    />
+
+    <section class="section tracker-shell">
+      <div class="container">
+        <div class="callout callout--light tracker-privacy">
+          <h3>Stays on this device.</h3>
+          <p>Your shifts are saved in this browser only. Nothing is sent to River East unless you choose to share a file.</p>
+        </div>
+
+        <noscript>
+          <p class="callout callout--light">Turn on JavaScript to use the tip tracker. The log is stored in your browser.</p>
+        </noscript>
+
+        <div class="tracker">
+          <div class="section-head tracker-intro">
+            <p class="eyebrow">Your log</p>
+            <h2 data-owner-heading>Keep this week’s tips in one place.</h2>
+            <p class="lede" data-owner hidden></p>
+          </div>
+
+          <div class="tracker__toolbar" data-location="tip_tracker_toolbar">
+            <div class="tracker__toolbar-row">
+              <div class="tracker-nav">
+                <button type="button" class="tracker-icon-btn" data-prev aria-label="Previous period">
+                  <Icon name="arrow" />
+                </button>
+                <h3 data-period-label>This week</h3>
+                <button type="button" class="tracker-icon-btn tracker-icon-btn--next" data-next aria-label="Next period">
+                  <Icon name="arrow" />
+                </button>
+                <button type="button" class="btn btn--outline btn--sm" data-today>Today</button>
+              </div>
+              <div class="tracker-actions" role="group" aria-label="Tracker view">
+                <button type="button" class="btn btn--outline btn--sm" data-view="week" aria-pressed="true">Week</button>
+                <button type="button" class="btn btn--outline btn--sm" data-view="month" aria-pressed="false">Month</button>
+                <button type="button" class="btn btn--outline btn--sm" data-view="year" aria-pressed="false">Year</button>
+              </div>
+            </div>
+            <div class="tracker__toolbar-row">
+              <div class="btn-row">
+                <button type="button" class="btn btn--sm" data-add-today>Log a shift</button>
+                <button type="button" class="btn btn--outline btn--sm" data-open-settings>Customize</button>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--outline btn--sm" data-export-csv>Export CSV</button>
+                <button type="button" class="btn btn--outline btn--sm" data-print>Print</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="trust tracker-summary-wrap">
+            <div class="trust__grid" data-summary aria-live="polite"></div>
+          </div>
+          <p class="tracker-status" role="status" data-status></p>
+
+          <div class="tracker__panel" data-week-panel></div>
+          <div class="tracker__panel" data-month-panel hidden></div>
+          <div class="tracker__panel" data-year-panel hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-head">
+            <p class="eyebrow">After the shift</p>
+            <h2 data-form-title>Log a shift</h2>
+            <p class="lede">Enter what you made after the shift. Leave a field blank if it does not apply.</p>
+          </div>
+
+          <form class="form" data-shift-form>
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label for="shift-date">Date</label>
+                <input id="shift-date" name="date" type="date" required />
+              </div>
+              <div class="field" data-job-field>
+                <label for="shift-job">Job</label>
+                <select id="shift-job" name="jobId"></select>
+              </div>
+            </div>
+            <div class="form__row form__row--2">
+              <div class="field" data-hours-field>
+                <label for="shift-hours">Hours</label>
+                <input id="shift-hours" name="hours" type="number" inputmode="decimal" min="0" step="0.25" />
+              </div>
+              <div class="field" data-tips-field>
+                <label for="shift-tips" data-tips-label>Tips</label>
+                <input id="shift-tips" name="tips" type="number" inputmode="decimal" min="0" step="0.01" />
+              </div>
+              <div class="field" data-cash-field>
+                <label for="shift-cash" data-cash-label>Cash tips</label>
+                <input id="shift-cash" name="cashTips" type="number" inputmode="decimal" min="0" step="0.01" />
+              </div>
+            </div>
+            <div class="form__row form__row--2">
+              <div class="field" data-card-field>
+                <label for="shift-card" data-card-label>Card tips</label>
+                <input id="shift-card" name="cardTips" type="number" inputmode="decimal" min="0" step="0.01" />
+              </div>
+              <div class="field" data-tipout-field>
+                <label for="shift-tipout" data-tipout-label>Tip-out</label>
+                <input id="shift-tipout" name="tipOut" type="number" inputmode="decimal" min="0" step="0.01" />
+                <p class="tracker-help">Amount you paid out to bussers, bartenders, or the house.</p>
+              </div>
+            </div>
+            <div class="form__row form__row--2">
+              <div class="field" data-tipsdue-field>
+                <label for="shift-due" data-tipsdue-label>Tips due</label>
+                <input id="shift-due" name="tipsDue" type="number" inputmode="decimal" min="0" step="0.01" />
+                <p class="tracker-help">Tips the house still owes you, such as card tips paid on a later check.</p>
+              </div>
+              <div class="field" data-wages-field>
+                <label for="shift-wages" data-wages-label>Wages</label>
+                <input id="shift-wages" name="wages" type="number" inputmode="decimal" min="0" step="0.01" />
+              </div>
+            </div>
+            <div class="field" data-notes-field>
+              <label for="shift-notes">Notes</label>
+              <textarea id="shift-notes" name="notes" rows="3"></textarea>
+            </div>
+            <div class="btn-row">
+              <button class="btn" type="submit" data-submit>Save shift</button>
+              <button class="btn btn--outline" type="button" data-cancel-edit hidden>Cancel edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="info-stack">
+          <div class="info-card">
+            <span class="card__icon"><Icon name="shield" /></span>
+            <div>
+              <h3>Private by default</h3>
+              <p>The log stays in this browser. Download a backup if you change phones or clear site data.</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="card__icon"><Icon name="file" /></span>
+            <div>
+              <h3>Bring it to tax time</h3>
+              <p>Export a CSV or print the year, then bring those records to your appointment.</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="card__icon"><Icon name="phone" /></span>
+            <div>
+              <h3>Need help filing?</h3>
+              <p>River East specializes in tipped income. Call and choose extension 4 to book.</p>
+              <a class="text-link" href="/contact-us">Contact the office <span>→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="tracker-dialog" data-settings-dialog aria-labelledby="customize-title">
+      <div class="tracker-dialog__body">
+        <p class="eyebrow">Customize</p>
+        <h2 id="customize-title">Make the log match your jobs.</h2>
+        <p class="lede">Change the columns, names, and week so the tracker matches how you actually work.</p>
+
+        <div class="field">
+          <label for="tracker-name">Your name <span class="opt">(optional)</span></label>
+          <input id="tracker-name" name="trackerName" type="text" autocomplete="name" />
+        </div>
+        <div class="form__row form__row--2">
+          <div class="field">
+            <label for="tax-year">Tax year</label>
+            <input id="tax-year" name="taxYear" type="number" min="2000" max="2100" step="1" />
+          </div>
+          <div class="field">
+            <label for="week-start">Week starts on</label>
+            <select id="week-start" name="weekStartsOn">
+              <option value="1">Monday</option>
+              <option value="0">Sunday</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="tracker-fieldset">
+          <legend>Jobs</legend>
+          <div class="job-list" data-job-list></div>
+          <button type="button" class="btn btn--outline btn--sm" data-add-job>Add a job</button>
+        </fieldset>
+
+        <fieldset class="tracker-fieldset">
+          <legend>Columns to track</legend>
+          <label class="tracker-check"><input type="checkbox" name="colHours" /> Hours</label>
+          <label class="tracker-check"><input type="checkbox" name="colSplit" /> Split cash and card tips</label>
+          <label class="tracker-check"><input type="checkbox" name="colTipOut" /> Tip-out</label>
+          <label class="tracker-check"><input type="checkbox" name="colTipsDue" /> Tips due</label>
+          <label class="tracker-check"><input type="checkbox" name="colWages" /> Hourly wages</label>
+          <label class="tracker-check"><input type="checkbox" name="colNotes" /> Notes</label>
+        </fieldset>
+
+        <fieldset class="tracker-fieldset">
+          <legend>Column names</legend>
+          <div class="form__row form__row--2">
+            <div class="field">
+              <label for="label-tips">Single tips column</label>
+              <input id="label-tips" name="labelTips" type="text" />
+            </div>
+            <div class="field">
+              <label for="label-cash">Cash tips</label>
+              <input id="label-cash" name="labelCash" type="text" />
+            </div>
+            <div class="field">
+              <label for="label-card">Card tips</label>
+              <input id="label-card" name="labelCard" type="text" />
+            </div>
+            <div class="field">
+              <label for="label-tipout">Tip-out</label>
+              <input id="label-tipout" name="labelTipOut" type="text" />
+            </div>
+            <div class="field">
+              <label for="label-due">Tips due</label>
+              <input id="label-due" name="labelTipsDue" type="text" />
+            </div>
+            <div class="field">
+              <label for="label-wages">Wages</label>
+              <input id="label-wages" name="labelWages" type="text" />
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="year-notes">Notes for the year</label>
+          <textarea id="year-notes" name="yearNotes" rows="3"></textarea>
+        </div>
+
+        <fieldset class="tracker-fieldset">
+          <legend>Backup</legend>
+          <div class="btn-row">
+            <button type="button" class="btn btn--outline btn--sm" data-export-backup>Download backup</button>
+            <button type="button" class="btn btn--outline btn--sm" data-import-backup>Restore backup</button>
+            <input class="sr-only" type="file" accept="application/json" data-import-file />
+            <button type="button" class="btn btn--outline btn--sm" data-clear-data>Clear tracker</button>
+          </div>
+        </fieldset>
+
+        <button type="button" class="btn" data-close-settings>Done</button>
+      </div>
+    </dialog>
+
+    <section class="section tracker-help-block">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Why keep the log</p>
+          <h2>Good records make tax season simpler.</h2>
+          <p class="lede">
+            Tipped income is easier to report when cash, card tips, hours, and tip-outs are written down the day you earn them.
+            This tracker is a personal record, not tax advice.
+          </p>
+        </div>
+        <div class="grid grid--3">
+          <div class="role" data-reveal>
+            <h3>Match the paper book</h3>
+            <p>Date, hours, cash tips, card tips, tips due, notes, and weekly totals — the same columns servers already know.</p>
+          </div>
+          <div class="role" data-reveal>
+            <h3>Customize the log</h3>
+            <p>Add jobs, rename columns, start the week on Sunday or Monday, and turn fields on only if you use them.</p>
+          </div>
+          <div class="role" data-reveal>
+            <h3>Bring it to tax time</h3>
+            <p>Export a CSV or print the year, then bring those records to your appointment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <p class="eyebrow">Good to know</p>
+          <h2>Questions we hear a lot</h2>
+        </div>
+        <Faq items={faqs} />
+      </div>
+    </section>
+
+    <CtaBand
+      title="Ready to file with a clear tip record?"
+      body="Call River East and choose extension 4, or send a message. We specialize in taxes for servers, bartenders, and other tipped workers."
+    />
+  </div>
+</BaseLayout>
+
+<script>
+  import { initTipTracker } from '../scripts/tip-tracker';
+
+  const root = document.querySelector<HTMLElement>('[data-tip-tracker]');
+  if (root) initTipTracker(root);
+</script>

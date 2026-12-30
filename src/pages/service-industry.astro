@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { faqs, serviceRoles } from '../data/content';
+import serverTray from '../assets/server-tray.jpg';
+
+const industryFaqs = faqs.filter((f) =>
+  ['Why does tipped income make taxes harder?', 'What should I bring to my appointment?', 'How do I book an appointment?'].includes(f.q),
+);
+---
+
+<BaseLayout
+  kind="service_industry"
+  title="Taxes for Servers, Bartenders & Tipped Workers"
+  description="Tax preparation for servers, bartenders, front of house, cooks and managers. Chicago specialists in tipped income and Illinois returns for 28+ years."
+  faqs={industryFaqs}
+>
+  <PageHero
+    crumb="Service Industry"
+    eyebrow="Who we help"
+    title="Tax help for the people behind the bar, the line and the floor."
+    lede={`We have been serving the service industry for ${site.yearsServing} years. We know the ins and outs of the tax rules for tipped workers, and we work to make sure you keep every dollar you are entitled to.`}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Everyone on the team</p>
+        <h2>If you work in hospitality, we speak your language.</h2>
+        <p class="lede">
+          River East specializes in the service industry’s needs as they relate to tips. Whatever
+          your role, we make sure your return reflects the way you are actually paid.
+        </p>
+      </div>
+      <div class="grid grid--3">
+        {
+          serviceRoles.map((role, i) => (
+            <div class="role" data-reveal style={`--reveal-delay:${(i % 3) * 80}ms`}>
+              <h3>{role.title}</h3>
+              <p>{role.note}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container split split--reverse" data-location="service_industry_section">
+      <div data-reveal>
+        <p class="eyebrow">Why tipped workers choose us</p>
+        <h2>Tips are complicated. Your tax return doesn’t have to be.</h2>
+        <p>
+          Contact us and you may see your tax liability go down. The State of Illinois tax
+          liability can be especially challenging, and we know how to handle it.
+        </p>
+        <ul class="check-list">
+          <li>Experience with tip income reported across several jobs and employers</li>
+          <li>Careful attention to Illinois as well as federal returns</li>
+          <li>Honest, plain-language answers, with no jargon</li>
+          <li>A welcoming office where you can ask anything</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--light" href={site.phone.href}>
+            <Icon name="phone" /> Call {site.phone.display}
+          </a>
+          <a class="btn btn--ghost" href="/tip-tracker">Open the tip tracker</a>
+        </div>
+      </div>
+      <div class="split__media" data-reveal style="--reveal-delay:120ms">
+        <Image
+          src={serverTray}
+          alt="A smiling server holding a tray of glasses in a bar"
+          widths={[480, 720, 960]}
+          sizes="(min-width: 900px) 45vw, 90vw"
+          quality={76}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="callout callout--light" data-location="service_industry_month" data-reveal style="max-width: 52rem; margin-inline: auto;">
+        <p class="eyebrow" style="margin-bottom: 0.75rem;">Service Industry Month</p>
+        <h3>February is Service Industry Month.</h3>
+        <p>
+          In February 2025, all service industry workers received a flat rate of $275 for tax
+          services, including servers, bartenders, front of house, bar backs, cooks and managers.
+          Call to confirm this year’s offer: {site.phone.display}, extension {site.phone.appointmentExt}.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="eyebrow">Good to know</p>
+        <h2>Questions we hear a lot</h2>
+      </div>
+      <Faq items={industryFaqs} />
+    </div>
+  </section>
+
+  <CtaBand
+    title="Book your appointment today."
+    body={`Call ${site.phone.display} and choose extension ${site.phone.appointmentExt}, or send us a message and we will get back to you.`}
+  />
+</BaseLayout>

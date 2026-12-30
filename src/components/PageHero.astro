@@ -1,0 +1,28 @@
+---
+interface Props {
+  title: string;
+  lede: string;
+  eyebrow: string;
+  crumb: string;
+  parentCrumb?: { label: string; href: string };
+}
+
+const { title, lede, eyebrow, crumb, parentCrumb } = Astro.props;
+---
+
+<section class="page-hero" data-location="page_hero">
+  <div class="container page-hero__inner">
+    <div>
+      <nav aria-label="Breadcrumb">
+        <ol class="crumbs">
+          <li><a href="/">Home</a></li>
+          {parentCrumb && <li><a href={parentCrumb.href}>{parentCrumb.label}</a></li>}
+          <li aria-current="page">{crumb}</li>
+        </ol>
+      </nav>
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="lede">{lede}</p>
+    </div>
+  </div>
+</section>
