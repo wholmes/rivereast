@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>River East Tax &amp; Accounting articles</title>
+    <link>https://www.rivereastaccounting.com/blog</link>
+    <description>Tax notes and office updates from River East Tax &amp; Accounting in Chicago, including service industry notices and archived filing-season guidance.</description>
+    <language>en-us</language>
+    <atom:link href="https://www.rivereastaccounting.com/blog-feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Beneficial Ownership Information Report (B.O.I.R)</title>
+      <link>https://www.rivereastaccounting.com/post/beneficial-ownership-information-report-b-o-i-r</link>
+      <guid>https://www.rivereastaccounting.com/post/beneficial-ownership-information-report-b-o-i-r</guid>
+      <pubDate>Thu, 12 Dec 2024 12:00:00 GMT</pubDate>
+      <description>River East Tax &amp; Accounting on Beneficial Ownership Information Reports and what business owners should know now.</description>
+    </item>
+    <item>
+      <title>February is Service Industry Month at River East Tax and Accounting</title>
+      <link>https://www.rivereastaccounting.com/post/february-is-service-industry-month-at-river-east-tax-and-accounting</link>
+      <guid>https://www.rivereastaccounting.com/post/february-is-service-industry-month-at-river-east-tax-and-accounting</guid>
+      <pubDate>Tue, 23 Jan 2024 12:00:00 GMT</pubDate>
+      <description>River East Tax &amp; Accounting’s February service industry offer for servers, bartenders, cooks, and other tipped workers.</description>
+    </item>
+    <item>
+      <title>Taxpayers may want to wait to file their 2023 taxes.</title>
+      <link>https://www.rivereastaccounting.com/post/taxpayers-may-want-to-wait</link>
+      <guid>https://www.rivereastaccounting.com/post/taxpayers-may-want-to-wait</guid>
+      <pubDate>Thu, 18 Jan 2024 12:00:00 GMT</pubDate>
+      <description>A January 2024 note from River East Tax &amp; Accounting about possible IRS changes for the 2023 tax year.</description>
+    </item>
+  </channel>
+</rss>

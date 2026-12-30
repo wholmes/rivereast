@@ -1,0 +1,41 @@
+# River East Tax & Accounting
+
+> Full-service tax preparation for individuals, corporations and partnerships in Chicago. Specialists in taxes for servers, bartenders, and hospitality workers. Near South Side, 60616.
+
+Base URL: https://www.rivereastaccounting.com/
+
+River East Tax & Accounting is a Chicago tax preparation and accounting firm at 2001 S. Michigan Ave, Suite 100. Call (312) 794-4100, extension 4, to book. The office specializes in servers, bartenders, and other tipped workers, and also prepares individual, corporate, and partnership returns.
+
+Use the markdown links below. Each one is the LLM-readable version of the matching HTML page. Older articles include a dated notice when the original tax guidance is no longer current.
+
+### Facts agents should keep straight
+
+- Office: 2001 S. Michigan Ave, Suite 100, Chicago, IL 60616 (Near South Side)
+- Phone: (312) 794-4100 (appointments: extension 4)
+- Email: support@rivereastaccounting.com
+- Fax: 312-268-7498
+- Tax-season hours (January – April): Monday–Friday 9am–6pm, Saturday 10am–4pm, Sunday closed. Outside tax season, call to confirm availability.
+- Website: https://www.rivereastaccounting.com/
+
+## Pages
+
+- [Home](/index.md): Full-service Chicago tax preparation for individuals, corporations and partnerships. Specialists in taxes for servers, bartenders and hospitality workers.
+- [Services](/our-services.md): Tax preparation, tax planning, IRS representation and audit support, and bookkeeping for individuals and businesses in Chicago’s Near South Side.
+- [Service Industry](/service-industry.md): Tax preparation for servers, bartenders, front of house, cooks and managers. Chicago specialists in tipped income and Illinois returns for 28+ years.
+- [Tip Tracker](/tip-tracker.md): A free online tip tracker for servers, bartenders, and hospitality workers. Log daily cash and card tips, hours, and tip-outs. Customize the columns and keep records on your device.
+- [About](/about-us.md): River East is a full-service Chicago tax preparer with 28+ years of experience, specializing in taxes for the service industry. Learn how we work.
+- [Contact](/contact-us.md): Book a tax appointment at 2001 S. Michigan Ave, Suite 100, Chicago. Call (312) 794-4100 ext. 4 or send a message. Tax-season hours listed.
+- [Articles](/blog.md): Tax notes and office updates from River East Tax & Accounting in Chicago, including service industry notices and archived filing-season guidance.
+
+## Articles
+
+- [Beneficial Ownership Information Report (B.O.I.R)](/post/beneficial-ownership-information-report-b-o-i-r.md): A note for LLC and corporation owners about Beneficial Ownership Information Reports, with the current FinCEN rule.
+- [February is Service Industry Month at River East Tax and Accounting](/post/february-is-service-industry-month-at-river-east-tax-and-accounting.md): The February service industry offer for servers, bartenders, front of house, bar backs, cooks, and managers.
+- [Taxpayers may want to wait to file their 2023 taxes.](/post/taxpayers-may-want-to-wait.md): A January 2024 note on possible IRS changes that had some taxpayers waiting to file their 2023 returns.
+
+## More
+
+- [Privacy policy](/privacy.md): How the website handles contact-form data, analytics, and the tip tracker
+- [Full markdown dump](/llms-full.txt): All public markdown pages in one file
+- [Article RSS](/blog-feed.xml): Latest office articles
+- [Sitemap](/sitemap-index.xml): Indexable HTML pages
