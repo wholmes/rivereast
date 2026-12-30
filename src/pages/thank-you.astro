@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
+import { withBase } from '../lib/paths';
 ---
 
 <BaseLayout kind="thank_you" title="Thank you">
@@ -20,8 +21,8 @@ import { site } from '../data/site';
         Tax-season hours ({site.hours.seasonLabel}): Mon–Fri 9am–6pm · Sat 10am–4pm.
       </p>
       <div class="btn-row" style="justify-content: center; margin-top: 1.5rem;">
-        <a class="btn" href="/">Back to home</a>
-        <a class="btn btn--outline" href="/service-industry">Tax help for service industry workers</a>
+        <a class="btn" href={withBase('/')}>Back to home</a>
+        <a class="btn btn--outline" href={withBase('/service-industry')}>Tax help for service industry workers</a>
       </div>
     </div>
   </section>

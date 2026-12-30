@@ -7,6 +7,7 @@ import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 import { faqs, serviceRoles } from '../data/content';
+import { withBase } from '../lib/paths';
 import serverTray from '../assets/server-tray.jpg';
 
 const industryFaqs = faqs.filter((f) =>
@@ -69,7 +70,7 @@ const industryFaqs = faqs.filter((f) =>
           <a class="btn btn--light" href={site.phone.href}>
             <Icon name="phone" /> Call {site.phone.display}
           </a>
-          <a class="btn btn--ghost" href="/tip-tracker">Open the tip tracker</a>
+          <a class="btn btn--ghost" href={withBase('/tip-tracker')}>Open the tip tracker</a>
         </div>
       </div>
       <div class="split__media" data-reveal style="--reveal-delay:120ms">

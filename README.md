@@ -20,6 +20,10 @@ npm run build
 
 The production files are written to `dist/`.
 
+## GitHub Pages preview
+
+Pushes to `main` deploy a review copy to [https://wholmes.github.io/rivereast/](https://wholmes.github.io/rivereast/). That preview uses the `/rivereast` base path and is marked `noindex`. Local and production builds still use `/` and `https://www.rivereastaccounting.com`.
+
 ## Notes
 
 - Pages live in `src/pages/`. Shared business facts live in `src/data/site.ts`.

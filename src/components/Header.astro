@@ -1,5 +1,6 @@
 ---
 import { nav, site } from '../data/site';
+import { stripBase, withBase } from '../lib/paths';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -7,13 +8,13 @@ interface Props {
 }
 
 const { currentPath } = Astro.props;
-const normalize = (p: string) => (p.length > 1 ? p.replace(/\/$/, '') : p);
-const isCurrent = (href: string) => normalize(currentPath) === normalize(href);
+const path = stripBase(currentPath);
+const isCurrent = (href: string) => path === href;
 ---
 
 <header class="site-header" data-location="nav">
   <div class="container site-header__inner">
-    <a class="brand" href="/">
+    <a class="brand" href={withBase('/')}>
       <span class="brand__mark" aria-hidden="true">RE</span>
       <span class="brand__text">
         <span class="brand__name">River East</span>
@@ -39,7 +40,7 @@ const isCurrent = (href: string) => normalize(currentPath) === normalize(href);
             <li>
               <a
                 class="nav__link"
-                href={item.href}
+                href={withBase(item.href)}
                 aria-current={isCurrent(item.href) ? 'page' : undefined}
               >
                 {item.label}

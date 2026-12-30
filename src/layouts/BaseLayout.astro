@@ -7,6 +7,7 @@ import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 import { isIndexable, markdownPath, pages, type PageKind } from '../data/pages';
 import { buildSchema, pageUrl, type FaqItem, type SchemaArticle } from '../lib/schema';
+import { isPreviewBuild, withBase } from '../lib/paths';
 import heroServer from '../assets/hero-server.jpg';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import playfairLatin from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
@@ -38,7 +39,7 @@ const {
 const canonical = pageUrl(kind, path);
 const isHome = kind === 'home';
 const fullTitle = isHome ? title : `${title} | ${site.shortName}`;
-const indexable = isIndexable(kind);
+const indexable = isIndexable(kind) && !isPreviewBuild();
 const htmlPath = path ?? pages[kind].path;
 const markdownHref = new URL(markdownPath(htmlPath), site.url).href;
 const llmsHref = `${site.url}/llms.txt`;
@@ -49,7 +50,8 @@ const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
 const OG_ALT = 'A smiling server carrying a tray at a Chicago café';
 const ogImage = await getImage({ src: heroServer, width: OG_WIDTH, height: OG_HEIGHT, format: 'jpg' });
-const ogImageUrl = new URL(ogImage.src, site.url).href;
+const assetOrigin = isPreviewBuild() ? 'https://wholmes.github.io' : site.url;
+const ogImageUrl = new URL(ogImage.src, assetOrigin).href;
 
 const schema = buildSchema({
   kind,
@@ -104,8 +106,8 @@ const analyticsConfig = {
       ))
     }
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
@@ -151,7 +153,7 @@ const analyticsConfig = {
       <a class="btn btn--light btn--sm" href={site.phone.href}>
         <Icon name="phone" /> Call
       </a>
-      <a class="btn btn--ghost btn--sm" href="/contact-us">Message us</a>
+      <a class="btn btn--ghost btn--sm" href={withBase('/contact-us')}>Message us</a>
     </div>
 
     <script>

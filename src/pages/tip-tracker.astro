@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
+import { withBase } from '../lib/paths';
 import '../styles/tip-tracker.css';
 
 const faqs = [
@@ -184,7 +185,7 @@ const faqs = [
             <div>
               <h3>Need help filing?</h3>
               <p>River East specializes in tipped income. Call and choose extension 4 to book.</p>
-              <a class="text-link" href="/contact-us">Contact the office <span>→</span></a>
+              <a class="text-link" href={withBase('/contact-us')}>Contact the office <span>→</span></a>
             </div>
           </div>
         </div>

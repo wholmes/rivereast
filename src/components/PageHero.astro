@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../lib/paths';
+
 interface Props {
   title: string;
   lede: string;
@@ -15,8 +17,8 @@ const { title, lede, eyebrow, crumb, parentCrumb } = Astro.props;
     <div>
       <nav aria-label="Breadcrumb">
         <ol class="crumbs">
-          <li><a href="/">Home</a></li>
-          {parentCrumb && <li><a href={parentCrumb.href}>{parentCrumb.label}</a></li>}
+          <li><a href={withBase('/')}>Home</a></li>
+          {parentCrumb && <li><a href={withBase(parentCrumb.href)}>{parentCrumb.label}</a></li>}
           <li aria-current="page">{crumb}</li>
         </ol>
       </nav>

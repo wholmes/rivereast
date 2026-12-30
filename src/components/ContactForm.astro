@@ -2,6 +2,7 @@
 import { site } from '../data/site';
 import { contactTopics } from '../data/content';
 import { pages } from '../data/pages';
+import { withBase } from '../lib/paths';
 
 const FORM_ID = 'contact';
 ---
@@ -15,7 +16,7 @@ const FORM_ID = 'contact';
   data-endpoint={site.formEndpoint ?? ''}
   data-email={site.email}
   data-phone={site.phone.display}
-  data-thank-you={pages.thank_you.path}
+  data-thank-you={withBase(pages.thank_you.path)}
   data-topics={JSON.stringify(contactTopics)}
 >
   <div class="form__row form__row--2">
@@ -147,7 +148,7 @@ const FORM_ID = 'contact';
             lead_campaign: attribution.ft_campaign ?? '',
           });
           // The thank-you page is the conversion URL (for Google Ads / GA4 funnels).
-          window.location.assign(form.dataset.thankYou ?? '/thank-you');
+          window.location.assign(form.dataset.thankYou ?? form.action);
         } catch {
           track('contact_form_error', { form_id: formId, error_type: 'network' });
           show(

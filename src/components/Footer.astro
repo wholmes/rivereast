@@ -1,6 +1,7 @@
 ---
 import { nav, site } from '../data/site';
 import { services } from '../data/content';
+import { withBase } from '../lib/paths';
 
 const year = new Date().getFullYear();
 const { address } = site;
@@ -9,7 +10,7 @@ const { address } = site;
 <footer class="site-footer" data-location="footer">
   <div class="container footer__grid">
     <div class="footer__about">
-      <a class="brand" href="/">
+      <a class="brand" href={withBase('/')}>
         <span class="brand__mark" aria-hidden="true">RE</span>
         <span class="brand__text">
           <span class="brand__name">River East</span>
@@ -25,15 +26,15 @@ const { address } = site;
     <div>
       <h2>Explore</h2>
       <ul>
-        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-        <li><a href="/blog">Articles</a></li>
+        {nav.map((item) => <li><a href={withBase(item.href)}>{item.label}</a></li>)}
+        <li><a href={withBase('/blog')}>Articles</a></li>
       </ul>
     </div>
 
     <div>
       <h2>Services</h2>
       <ul>
-        {services.map((s) => <li><a href={`/our-services#${s.id}`}>{s.title}</a></li>)}
+        {services.map((s) => <li><a href={withBase(`/our-services#${s.id}`)}>{s.title}</a></li>)}
       </ul>
     </div>
 
@@ -56,7 +57,7 @@ const { address } = site;
     <div class="container footer__bar-inner">
       <span>© {year} {site.name}. All rights reserved.</span>
       <span>
-        <a href="/privacy">Privacy</a> · {address.neighborhood}, Chicago · {address.postalCode}
+        <a href={withBase('/privacy')}>Privacy</a> · {address.neighborhood}, Chicago · {address.postalCode}
       </span>
     </div>
   </div>

@@ -3,11 +3,25 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { sitemapLastmod } from './src/data/pages.ts';
 
-// Keep in sync with `site.url` in src/data/site.ts.
-const SITE_URL = 'https://www.rivereastaccounting.com';
+// Keep in sync with `site.url` in src/data/site.ts for production builds.
+const githubPages = process.env.GITHUB_PAGES === 'true';
+const SITE_URL = githubPages
+  ? 'https://wholmes.github.io'
+  : 'https://www.rivereastaccounting.com';
+const BASE = githubPages ? '/rivereast' : '/';
+
+/** @param {string} pathname */
+function sitePath(pathname) {
+  let path = pathname.replace(/\/$/, '') || '/';
+  if (githubPages && (path === BASE || path.startsWith(`${BASE}/`))) {
+    path = path.slice(BASE.length) || '/';
+  }
+  return path;
+}
 
 export default defineConfig({
   site: SITE_URL,
+  base: BASE,
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file', inlineStylesheets: 'always' },
@@ -21,8 +35,7 @@ export default defineConfig({
         !page.endsWith('.txt') &&
         !page.endsWith('.xml'),
       serialize(item) {
-        const pathname = new URL(item.url).pathname.replace(/\/$/, '') || '/';
-        item.lastmod = sitemapLastmod(pathname);
+        item.lastmod = sitemapLastmod(sitePath(new URL(item.url).pathname));
         return item;
       },
     }),

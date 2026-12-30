@@ -6,6 +6,7 @@ import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 import { testimonial } from '../data/content';
+import { withBase } from '../lib/paths';
 import heroServer from '../assets/hero-server.jpg';
 
 const why = [
@@ -54,7 +55,7 @@ const why = [
           service industry. We understand the unique challenges you face and help you navigate the
           complexities of tax preparation and planning.
         </p>
-        <a class="btn" href="/our-services">Explore our services</a>
+        <a class="btn" href={withBase('/our-services')}>Explore our services</a>
       </div>
       <div class="split__media" data-reveal style="--reveal-delay:120ms">
         <Image

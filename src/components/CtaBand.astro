@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import { withBase } from '../lib/paths';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -21,7 +22,7 @@ const {
       <a class="btn btn--light" href={site.phone.href}>
         <Icon name="phone" /> Call {site.phone.display}
       </a>
-      <a class="btn btn--ghost" href="/contact-us">Send a message</a>
+      <a class="btn btn--ghost" href={withBase('/contact-us')}>Send a message</a>
     </div>
   </div>
 </section>
